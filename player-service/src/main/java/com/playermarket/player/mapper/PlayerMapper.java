@@ -4,7 +4,7 @@ import com.playermarket.player.domain.Player;
 import com.playermarket.player.model.PlayerOverview;
 import com.playermarket.player.model.PlayerRequest;
 import com.playermarket.player.model.PlayerResponse;
-import org.mapstruct.*;
+import org.mapstruct.Mapper;
 
 import java.util.List;
 
