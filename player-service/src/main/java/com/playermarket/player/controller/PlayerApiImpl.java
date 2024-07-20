@@ -7,7 +7,6 @@ import com.playermarket.player.model.PlayerResponse;
 import com.playermarket.player.service.PlayerService;
 import io.swagger.annotations.Api;
 import lombok.AllArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 

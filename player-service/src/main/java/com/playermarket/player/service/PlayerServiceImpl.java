@@ -9,7 +9,6 @@ import com.playermarket.player.model.PlayerResponse;
 import com.playermarket.player.repository.PlayerRepository;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -21,21 +20,19 @@ import java.util.Optional;
 public class PlayerServiceImpl implements PlayerService {
     private final PlayerRepository playerRepository;
 
-    private final PlayerMapper playerMapper;
-
     @Override
     public List<PlayerOverview> getPlayers() {
         List<Player> playerList = playerRepository.findAll();
 
-        return playerMapper.playerListToRestModel(playerList);
+        return PlayerMapper.MAPPER.playerListToRestModel(playerList);
     }
 
     @Override
     public PlayerResponse createPlayer(PlayerRequest playerRequest) {
-        Player player = playerMapper.playerRequestToPlayer(playerRequest);
+        Player player = PlayerMapper.MAPPER.playerRequestToPlayer(playerRequest);
         player = playerRepository.save(player);
 
-        return playerMapper.playerToPlayerResponse(player);
+        return PlayerMapper.MAPPER.playerToPlayerResponse(player);
     }
 
     @Override
@@ -44,7 +41,7 @@ public class PlayerServiceImpl implements PlayerService {
         String message;
 
         if (player.isPresent()) {
-            return playerMapper.playerToPlayerResponse(player.get());
+            return PlayerMapper.MAPPER.playerToPlayerResponse(player.get());
         } else {
             message = "The player with ID = " + id + " does not exist";
             log.error(message);
@@ -81,7 +78,7 @@ public class PlayerServiceImpl implements PlayerService {
 
         Player result = playerRepository.save(player.get());
 
-        return playerMapper.playerToPlayerResponse(result);
+        return PlayerMapper.MAPPER.playerToPlayerResponse(result);
     }
 
     @Override
@@ -97,6 +94,6 @@ public class PlayerServiceImpl implements PlayerService {
 
         playerRepository.delete(player.get());
 
-        return playerMapper.playerToPlayerResponse(player.get());
+        return PlayerMapper.MAPPER.playerToPlayerResponse(player.get());
     }
 }

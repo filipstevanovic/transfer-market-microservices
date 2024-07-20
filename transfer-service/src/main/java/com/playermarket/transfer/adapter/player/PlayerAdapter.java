@@ -1,7 +1,7 @@
 package com.playermarket.transfer.adapter.player;
 
 import com.playermarket.transfer.domain.Player;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.ResponseEntity;
@@ -9,12 +9,13 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestTemplate;
 
 @Component
+@RequiredArgsConstructor
 public class PlayerAdapter {
-    @Value("${player-service.url}")
-    String playerService;
 
-    @Autowired
-    RestTemplate restTemplate;
+    private final RestTemplate restTemplate;
+    @SuppressWarnings("unused")
+    @Value("${player-service.url}")
+    private String playerService;
 
     public void updatePlayer(Long playerId, Long teamId) {
         Player player = new Player();

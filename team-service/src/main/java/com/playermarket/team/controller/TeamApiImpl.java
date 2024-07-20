@@ -5,15 +5,16 @@ import com.playermarket.team.model.TeamRequest;
 import com.playermarket.team.model.TeamResponse;
 import com.playermarket.team.service.TeamService;
 import io.swagger.annotations.Api;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@AllArgsConstructor
 @Api("Set of endpoints for teams REST service operations")
 public class TeamApiImpl implements TeamApi {
-    @Autowired
-    TeamService teamService;
+
+    private final TeamService teamService;
 
     @Override
     public ResponseEntity<TeamResponse> createTeam(TeamRequest teamRequest) {

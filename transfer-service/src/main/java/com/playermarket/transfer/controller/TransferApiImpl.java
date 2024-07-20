@@ -6,17 +6,18 @@ import com.playermarket.transfer.model.TransferRequest;
 import com.playermarket.transfer.model.TransferResponse;
 import com.playermarket.transfer.service.TransferService;
 import io.swagger.annotations.Api;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.AllArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
 @RestController
+@AllArgsConstructor
 @Api("Set of endpoints for transfers REST service operations")
 public class TransferApiImpl implements TransferApi {
-    @Autowired
-    TransferService transferService;
+
+    private final TransferService transferService;
 
     @Override
     public ResponseEntity<TransferResponse> createTransfer(TransferRequest transferRequest) {

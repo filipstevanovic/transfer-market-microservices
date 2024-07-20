@@ -11,8 +11,8 @@ import com.playermarket.transfer.model.PlayerTransferResponse;
 import com.playermarket.transfer.model.TransferRequest;
 import com.playermarket.transfer.model.TransferResponse;
 import com.playermarket.transfer.repository.TransferRepository;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
@@ -26,29 +26,25 @@ import java.util.Optional;
 
 @Service
 @Slf4j
+@AllArgsConstructor
 public class TransferServiceImpl implements TransferService {
-    @Autowired
-    TransferRepository transferRepository;
 
-    @Autowired
-    TransferMapper transferMapper;
+    private final TransferRepository transferRepository;
 
-    @Autowired
-    PlayerAdapter playerAdapter;
+    private final PlayerAdapter playerAdapter;
 
-    @Autowired
-    TeamAdapter teamAdapter;
+    private final TeamAdapter teamAdapter;
 
     @Override
     public TransferResponse createTransfer(TransferRequest transferRequest) throws ServiceException {
-        Transfer transfer = transferMapper.transferRequestToTransfer(transferRequest);
+        Transfer transfer = TransferMapper.MAPPER.transferRequestToTransfer(transferRequest);
         transfer.setTransferFee(calculateFee(transferRequest));
 
         log.info("Saving transfer");
         playerAdapter.updatePlayer(transferRequest.getPlayerId(), transferRequest.getTeamIdTo());
         transfer = transferRepository.save(transfer);
 
-        return transferMapper.transferToTransferResponse(transfer);
+        return TransferMapper.MAPPER.transferToTransferResponse(transfer);
     }
 
     @Override
@@ -58,7 +54,7 @@ public class TransferServiceImpl implements TransferService {
 
         if (transfer.isPresent()) {
             log.info("Transfer found, processing");
-            return transferMapper.transferToTransferResponse(transfer.get());
+            return TransferMapper.MAPPER.transferToTransferResponse(transfer.get());
         } else {
             message = "The transfer with ID = " + id + " does not exist";
             log.error(message);
