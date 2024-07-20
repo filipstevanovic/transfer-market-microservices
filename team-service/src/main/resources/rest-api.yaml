@@ -22,7 +22,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/TeamResponse'
         default:
-          $ref: '#/components/schemas/ApplicationError'
+          description: Application error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationError'
   /team/{id}:
     get:
       parameters:
@@ -43,7 +47,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/TeamResponse'
         default:
-          $ref: '#/components/schemas/ApplicationError'
+          description: Application error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationError'
     put:
       parameters:
         - in: path
@@ -67,7 +75,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/TeamResponse'
         default:
-          $ref: '#/components/schemas/ApplicationError'
+          description: Application error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationError'
     delete:
       parameters:
         - in: path
@@ -86,7 +98,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/TeamResponse'
         default:
-          $ref: '#/components/schemas/ApplicationError'
+          description: Application error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationError'
 
 components:
   schemas:
