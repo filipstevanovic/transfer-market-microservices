@@ -11,6 +11,7 @@ import java.time.LocalDate;
 @Data
 @Entity
 public class Player {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 
 @SuppressWarnings("unchecked")
 public class ExceptionHandler {
+
     private static final String GENERAL_MESSAGE = "Generic exception";
 
     public static <R> ResponseEntity<R> getException(Exception e) {

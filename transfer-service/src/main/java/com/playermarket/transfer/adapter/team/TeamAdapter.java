@@ -12,6 +12,7 @@ import org.springframework.web.client.RestTemplate;
 public class TeamAdapter {
 
     private final RestTemplate restTemplate;
+
     @SuppressWarnings("unused")
     @Value("${team-service.url}")
     private String teamService;

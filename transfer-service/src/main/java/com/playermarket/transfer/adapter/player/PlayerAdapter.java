@@ -13,6 +13,7 @@ import org.springframework.web.client.RestTemplate;
 public class PlayerAdapter {
 
     private final RestTemplate restTemplate;
+
     @SuppressWarnings("unused")
     @Value("${player-service.url}")
     private String playerService;

@@ -11,6 +11,7 @@ import java.math.BigDecimal;
 @Data
 @Entity
 public class Team {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;

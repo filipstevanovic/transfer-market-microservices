@@ -6,6 +6,7 @@ import java.time.LocalDate;
 
 @Data
 public class Player {
+
     private Long id;
     private Long teamId;
     private String firstName;

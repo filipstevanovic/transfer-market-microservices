@@ -22,7 +22,6 @@ import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @Slf4j
@@ -36,7 +35,7 @@ public class TransferServiceImpl implements TransferService {
     private final TeamAdapter teamAdapter;
 
     @Override
-    public TransferResponse createTransfer(TransferRequest transferRequest) throws ServiceException {
+    public TransferResponse createTransfer(TransferRequest transferRequest) {
         Transfer transfer = TransferMapper.MAPPER.transferRequestToTransfer(transferRequest);
         transfer.setTransferFee(calculateFee(transferRequest));
 
@@ -48,25 +47,23 @@ public class TransferServiceImpl implements TransferService {
     }
 
     @Override
-    public TransferResponse getTransferDetails(Long id) throws ServiceException {
-        Optional<Transfer> transfer = transferRepository.findById(id);
-        String message;
-
-        if (transfer.isPresent()) {
-            log.info("Transfer found, processing");
-            return TransferMapper.MAPPER.transferToTransferResponse(transfer.get());
-        } else {
-            message = "The transfer with ID = " + id + " does not exist";
+    public TransferResponse getTransferDetails(Long id) {
+        Transfer transfer = transferRepository.findById(id).orElseThrow(() -> {
+            String message = "The transfer with ID = " + id + " does not exist";
             log.error(message);
-            throw new ServiceException(message);
-        }
+            return new ServiceException(message);
+        });
+
+        log.info("Transfer found, processing");
+
+        return TransferMapper.MAPPER.transferToTransferResponse(transfer);
+
     }
 
     @Override
-    public List<PlayerTransferResponse> getPlayerTeams(Long id) throws ServiceException {
+    public List<PlayerTransferResponse> getPlayerTeams(Long id) {
         List<Transfer> transferList = transferRepository.findAllByPlayerIdOrderByIdDesc(id);
         List<PlayerTransferResponse> responseList = new ArrayList<>();
-        PlayerTransferResponse response = null;
         String message;
 
         for (Transfer t : transferList) {
@@ -78,7 +75,7 @@ public class TransferServiceImpl implements TransferService {
                 throw new ServiceException(message);
             }
 
-            response = new PlayerTransferResponse();
+            PlayerTransferResponse response = new PlayerTransferResponse();
             response.setTeamId(t.getTeamIdTo());
             response.setTeamName(team.getBody().getName());
             response.transferDate(t.getTransferDate());
@@ -88,7 +85,7 @@ public class TransferServiceImpl implements TransferService {
         return responseList;
     }
 
-    private BigDecimal calculateFee(TransferRequest transferRequest) throws ServiceException {
+    private BigDecimal calculateFee(TransferRequest transferRequest) {
         ResponseEntity<Player> player = playerAdapter.getPlayer(transferRequest.getPlayerId());
         final Integer feeMultiplier = 100000;
         String message;
@@ -113,7 +110,7 @@ public class TransferServiceImpl implements TransferService {
             throw new ServiceException(message);
         }
 
-        Long age = ChronoUnit.YEARS.between(birthday, transferDate);
+        long age = ChronoUnit.YEARS.between(birthday, transferDate);
         Long experience = ChronoUnit.MONTHS.between(careerStart, transferDate);
         BigDecimal transferFee = BigDecimal.valueOf(experience * feeMultiplier).divide(BigDecimal.valueOf(age), 2,
                 RoundingMode.HALF_UP);

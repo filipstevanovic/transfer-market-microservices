@@ -24,7 +24,7 @@ public class TransferApiImpl implements TransferApi {
         try {
             TransferResponse transferResponse = transferService.createTransfer(transferRequest);
             return ResponseEntity.ok(transferResponse);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ExceptionHandler.getException(e);
         }
     }
@@ -34,7 +34,7 @@ public class TransferApiImpl implements TransferApi {
         try {
             TransferResponse transferResponse = transferService.getTransferDetails(id);
             return ResponseEntity.ok(transferResponse);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ExceptionHandler.getException(e);
         }
     }
@@ -44,7 +44,7 @@ public class TransferApiImpl implements TransferApi {
         try {
             List<PlayerTransferResponse> response = transferService.getPlayerTeams(id);
             return ResponseEntity.ok(response);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ExceptionHandler.getException(e);
         }
     }

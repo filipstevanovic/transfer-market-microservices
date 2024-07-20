@@ -21,7 +21,7 @@ public class TeamApiImpl implements TeamApi {
         try {
             TeamResponse teamResponse = teamService.createTeam(teamRequest);
             return ResponseEntity.ok(teamResponse);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ExceptionHandler.getException(e);
         }
     }
@@ -31,7 +31,7 @@ public class TeamApiImpl implements TeamApi {
         try {
             TeamResponse teamResponse = teamService.getTeamDetails(id);
             return ResponseEntity.ok(teamResponse);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ExceptionHandler.getException(e);
         }
     }
@@ -41,7 +41,7 @@ public class TeamApiImpl implements TeamApi {
         try {
             TeamResponse teamResponse = teamService.updateTeam(id, teamRequest);
             return ResponseEntity.ok(teamResponse);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ExceptionHandler.getException(e);
         }
     }
@@ -51,7 +51,7 @@ public class TeamApiImpl implements TeamApi {
         try {
             TeamResponse teamResponse = teamService.deleteTeam(id);
             return ResponseEntity.ok(teamResponse);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ExceptionHandler.getException(e);
         }
     }

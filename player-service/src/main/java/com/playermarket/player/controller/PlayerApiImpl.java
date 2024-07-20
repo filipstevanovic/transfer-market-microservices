@@ -24,7 +24,7 @@ public class PlayerApiImpl implements PlayerApi {
         try {
             List<PlayerOverview> response = playerService.getPlayers();
             return ResponseEntity.ok(response);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ExceptionHandler.getException(e);
         }
     }
@@ -34,7 +34,7 @@ public class PlayerApiImpl implements PlayerApi {
         try {
             PlayerResponse playerResponse = playerService.createPlayer(playerRequest);
             return ResponseEntity.ok(playerResponse);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ExceptionHandler.getException(e);
         }
     }
@@ -44,7 +44,7 @@ public class PlayerApiImpl implements PlayerApi {
         try {
             PlayerResponse playerResponse = playerService.getPlayerDetails(id);
             return ResponseEntity.ok(playerResponse);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ExceptionHandler.getException(e);
         }
     }
@@ -54,7 +54,7 @@ public class PlayerApiImpl implements PlayerApi {
         try {
             PlayerResponse playerResponse = playerService.updatePlayer(id, playerRequest);
             return ResponseEntity.ok(playerResponse);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ExceptionHandler.getException(e);
         }
     }
@@ -64,7 +64,7 @@ public class PlayerApiImpl implements PlayerApi {
         try {
             PlayerResponse playerResponse = playerService.deletePlayer(id);
             return ResponseEntity.ok(playerResponse);
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             return ExceptionHandler.getException(e);
         }
     }

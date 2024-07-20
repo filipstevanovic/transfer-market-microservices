@@ -12,12 +12,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @Slf4j
 @AllArgsConstructor
 public class PlayerServiceImpl implements PlayerService {
+
     private final PlayerRepository playerRepository;
 
     @Override
@@ -29,71 +29,53 @@ public class PlayerServiceImpl implements PlayerService {
 
     @Override
     public PlayerResponse createPlayer(PlayerRequest playerRequest) {
-        Player player = PlayerMapper.MAPPER.playerRequestToPlayer(playerRequest);
-        player = playerRepository.save(player);
+        Player player = playerRepository.save(PlayerMapper.MAPPER.playerRequestToPlayer(playerRequest));
 
         return PlayerMapper.MAPPER.playerToPlayerResponse(player);
     }
 
     @Override
-    public PlayerResponse getPlayerDetails(Long id) throws ServiceException {
-        Optional<Player> player = playerRepository.findById(id);
-        String message;
+    public PlayerResponse getPlayerDetails(Long id) {
+        Player player = playerRepository.findById(id).orElseThrow(() -> getServiceException(id));
 
-        if (player.isPresent()) {
-            return PlayerMapper.MAPPER.playerToPlayerResponse(player.get());
-        } else {
-            message = "The player with ID = " + id + " does not exist";
-            log.error(message);
-            throw new ServiceException(message);
-        }
+        return PlayerMapper.MAPPER.playerToPlayerResponse(player);
     }
 
     @Override
-    public PlayerResponse updatePlayer(Long id, PlayerRequest playerRequest) throws ServiceException {
-        Optional<Player> player = playerRepository.findById(id);
-        String message;
-
-        if (player.isEmpty()) {
-            message = "The player with ID = " + id + " does not exist";
-            log.error(message);
-            throw new ServiceException(message);
-        }
+    public PlayerResponse updatePlayer(Long id, PlayerRequest playerRequest) {
+        Player player = playerRepository.findById(id).orElseThrow(() -> getServiceException(id));
 
         if (playerRequest.getTeamId() != null) {
-            player.get().setTeamId(playerRequest.getTeamId());
+            player.setTeamId(playerRequest.getTeamId());
         }
         if (playerRequest.getFirstName() != null) {
-            player.get().setFirstName(playerRequest.getFirstName());
+            player.setFirstName(playerRequest.getFirstName());
         }
         if (playerRequest.getLastName() != null) {
-            player.get().setLastName(playerRequest.getLastName());
+            player.setLastName(playerRequest.getLastName());
         }
         if (playerRequest.getBirthDate() != null) {
-            player.get().setBirthDate(playerRequest.getBirthDate());
+            player.setBirthDate(playerRequest.getBirthDate());
         }
         if (playerRequest.getCareerStart() != null) {
-            player.get().setCareerStart(playerRequest.getCareerStart());
+            player.setCareerStart(playerRequest.getCareerStart());
         }
 
-        Player result = playerRepository.save(player.get());
-
-        return PlayerMapper.MAPPER.playerToPlayerResponse(result);
+        return PlayerMapper.MAPPER.playerToPlayerResponse(playerRepository.save(player));
     }
 
     @Override
-    public PlayerResponse deletePlayer(Long id) throws ServiceException {
-        Optional<Player> player = playerRepository.findById(id);
-        String message;
+    public PlayerResponse deletePlayer(Long id) {
+        Player player = playerRepository.findById(id).orElseThrow(() -> getServiceException(id));
 
-        if (player.isEmpty()) {
-            message = "The player with ID = " + id + " does not exist";
-            log.error(message);
-            throw new ServiceException(message);
-        }
+        playerRepository.delete(player);
 
-        playerRepository.delete(player.get());
+        return PlayerMapper.MAPPER.playerToPlayerResponse(player);
+    }
 
-        return PlayerMapper.MAPPER.playerToPlayerResponse(player.get());
+    private ServiceException getServiceException(Long id) {
+        String message = "The player with ID = " + id + " does not exist";
+        log.error(message);
+        return new ServiceException(message);
     }
 }
