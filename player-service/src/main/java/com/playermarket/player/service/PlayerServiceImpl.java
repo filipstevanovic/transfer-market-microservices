@@ -7,6 +7,7 @@ import com.playermarket.player.model.PlayerOverview;
 import com.playermarket.player.model.PlayerRequest;
 import com.playermarket.player.model.PlayerResponse;
 import com.playermarket.player.repository.PlayerRepository;
+import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -16,12 +17,11 @@ import java.util.Optional;
 
 @Service
 @Slf4j
+@AllArgsConstructor
 public class PlayerServiceImpl implements PlayerService {
-    @Autowired
-    PlayerRepository playerRepository;
+    private final PlayerRepository playerRepository;
 
-    @Autowired
-    PlayerMapper playerMapper;
+    private final PlayerMapper playerMapper;
 
     @Override
     public List<PlayerOverview> getPlayers() {
@@ -57,7 +57,7 @@ public class PlayerServiceImpl implements PlayerService {
         Optional<Player> player = playerRepository.findById(id);
         String message;
 
-        if (!player.isPresent()) {
+        if (player.isEmpty()) {
             message = "The player with ID = " + id + " does not exist";
             log.error(message);
             throw new ServiceException(message);
@@ -89,7 +89,7 @@ public class PlayerServiceImpl implements PlayerService {
         Optional<Player> player = playerRepository.findById(id);
         String message;
 
-        if (!player.isPresent()) {
+        if (player.isEmpty()) {
             message = "The player with ID = " + id + " does not exist";
             log.error(message);
             throw new ServiceException(message);
