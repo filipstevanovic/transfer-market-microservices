@@ -4,3 +4,5 @@ server:
 spring:
   application:
     name: team-service
+  jpa:
+    open-in-view: false

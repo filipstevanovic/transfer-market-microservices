@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>4.1.1</version>
+        <relativePath/> <!-- lookup parent from repository -->
+    </parent>
+    <groupId>com.fstevanovic</groupId>
+    <artifactId>transfer-market-microservices</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>transfer-market-microservices</name>
+    <description>Football transfer market as three small Spring Boot services: players, teams and transfers.</description>
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
+
+    <modules>
+        <module>team-service</module>
+        <module>player-service</module>
+        <module>transfer-service</module>
+    </modules>
+
+    <properties>
+        <java.version>25</java.version>
+        <!-- Minimum line coverage per module, enforced by `mvn verify`. -->
+        <coverage.minimum>0.80</coverage.minimum>
+        <jacoco.version>0.8.16</jacoco.version>
+        <openapi.generator.version>7.28.0</openapi.generator.version>
+        <org.mapstruct.version>1.6.3</org.mapstruct.version>
+        <!-- Overrides the version Spring Boot manages: needs to run on current JDKs. -->
+        <lombok.version>1.18.46</lombok.version>
+    </properties>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.jacoco</groupId>
+                    <artifactId>jacoco-maven-plugin</artifactId>
+                    <version>${jacoco.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.openapitools</groupId>
+                    <artifactId>openapi-generator-maven-plugin</artifactId>
+                    <version>${openapi.generator.version}</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

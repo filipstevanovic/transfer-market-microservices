@@ -1,86 +1,94 @@
-openapi: 3.0.0
+openapi: 3.0.3
 info:
-  title: Transfer Market API
+  title: Transfer Service API
+  description: Moves a player between teams and prices the transfer. Uses the player and team services.
   version: '1.0'
 servers:
-  - url: http://localhost:8081
+  - url: http://localhost:8083
 paths:
   /transfer:
     post:
       operationId: createTransfer
-      summary: Creates transfer
+      summary: Creates a transfer and moves the player to the new team
       requestBody:
+        required: true
         content:
           application/json:
             schema:
               $ref: '#/components/schemas/TransferRequest'
       responses:
-        '200':
-          description: Transfer details
+        '201':
+          description: Created
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/TransferResponse'
-        default:
-          description: Application error
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: The player does not play for the given source team
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApplicationError'
+        '502':
+          description: The player or team service is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationError'
+        default:
+          $ref: '#/components/responses/Error'
   /transfer/{id}:
     get:
       parameters:
-        - in: path
-          name: id
-          schema:
-            type: integer
-            format: int64
-          required: true
+        - $ref: '#/components/parameters/Id'
       operationId: getTransferDetails
       summary: Returns transfer details
       responses:
         '200':
-          description: Transfer details
+          description: Transfer
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/TransferResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
         default:
-          description: Application error
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/ApplicationError'
+          $ref: '#/components/responses/Error'
   /transfer/player/{id}:
     get:
       parameters:
-        - in: path
-          name: id
-          schema:
-            type: integer
-            format: int64
-          required: true
+        - $ref: '#/components/parameters/Id'
       operationId: getPlayerTransfers
-      summary: Returns Player Transfers
+      summary: Returns the teams a player has moved to, newest first
       responses:
         '200':
-          description: Transfer details
+          description: Transfers of the player
           content:
             application/json:
               schema:
                 type: array
                 items:
                   $ref: '#/components/schemas/PlayerTransferResponse'
-        default:
-          description: Application error
+        '502':
+          description: The team service is unavailable
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ApplicationError'
+        default:
+          $ref: '#/components/responses/Error'
 
 components:
   schemas:
     TransferRequest:
+      type: object
+      required: [playerId, teamIdFrom, teamIdTo]
       properties:
         playerId:
           type: integer
@@ -94,7 +102,9 @@ components:
         transferDate:
           type: string
           format: date
+          description: Defaults to today.
     TransferResponse:
+      type: object
       properties:
         id:
           type: integer
@@ -114,6 +124,7 @@ components:
           type: string
           format: date
     PlayerTransferResponse:
+      type: object
       properties:
         teamId:
           type: integer
@@ -124,8 +135,40 @@ components:
           type: string
           format: date
     ApplicationError:
+      type: object
+      required: [message]
       properties:
         message:
           type: string
-      required:
-        - message
+        details:
+          type: array
+          items:
+            type: string
+
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApplicationError'
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApplicationError'
+    Error:
+      description: Application error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApplicationError'
+  parameters:
+    Id:
+      in: path
+      name: id
+      required: true
+      schema:
+        type: integer
+        format: int64

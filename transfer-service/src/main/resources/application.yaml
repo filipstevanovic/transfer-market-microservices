@@ -4,9 +4,11 @@ server:
 spring:
   application:
     name: transfer-service
+  jpa:
+    open-in-view: false
 
 team-service:
-  url: http://localhost:8081
+  url: ${TEAM_SERVICE_URL:http://localhost:8081}
 
 player-service:
-  url: http://localhost:8082
+  url: ${PLAYER_SERVICE_URL:http://localhost:8082}

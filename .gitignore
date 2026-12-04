@@ -89,3 +89,7 @@ nb-configuration.xml
 ##############################
 *.log
 
+
+# Local environment
+.env
+.env.*
